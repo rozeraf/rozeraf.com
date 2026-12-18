@@ -6,6 +6,8 @@
 ```
 src/
   index.html    разметка
+  projects/     галерея проектов (/projects/)
+  img/          превью для галереи
   style.css     стили
   _headers      заголовки Cloudflare Pages (кэш ассетов, CSP)
   js/

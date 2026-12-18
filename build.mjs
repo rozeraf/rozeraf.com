@@ -3,11 +3,12 @@
 // Сжатие (brotli/gzip) делает сам Cloudflare при отдаче — заранее жать не нужно.
 //   bun run build.mjs          — сборка
 //   bun run build.mjs --watch  — dev-сервер на :8000 с пересборкой при изменениях
-import { rm, mkdir, watch } from 'node:fs/promises';
+import { cp, rm, mkdir, watch } from 'node:fs/promises';
 import path from 'node:path';
 
 const SRC = 'src', OUT = 'dist';
 const JS = `${SRC}/js/main.js`, CSS = `${SRC}/style.css`;
+const PAGES = ['index.html', 'projects/index.html'];
 
 function minifyHtml(html) {
   return html
@@ -44,12 +45,14 @@ async function build() {
   };
   const js = find('.js'), css = find('.css');
 
-  let html = await Bun.file(`${SRC}/index.html`).text();
-  html = html
-    .replace('<link rel="stylesheet" href="style.css">', `<link rel="stylesheet" href="${css}">`)
-    .replace('<script type="module" src="js/main.js"></script>', `<script type="module" src="${js}"></script>`);
-  if (!html.includes(js) || !html.includes(css)) throw new Error('не удалось подставить ассеты в index.html');
-  await Bun.write(`${OUT}/index.html`, minifyHtml(html));
+  for (const page of PAGES) {
+    const html = (await Bun.file(`${SRC}/${page}`).text())
+      .replace('<link rel="stylesheet" href="style.css">', `<link rel="stylesheet" href="${css}">`)
+      .replace('<script type="module" src="js/main.js"></script>', `<script type="module" src="${js}"></script>`);
+    if (!html.includes(js) || !html.includes(css)) throw new Error(`не удалось подставить ассеты в ${page}`);
+    await Bun.write(`${OUT}/${page}`, minifyHtml(html));
+  }
+  await cp(`${SRC}/img`, `${OUT}/img`, { recursive: true });
   await Bun.write(`${OUT}/_headers`, Bun.file(`${SRC}/_headers`));
 
   for (const o of entries) console.log(`  ${path.relative('.', o.path).padEnd(32)} ${(o.size / 1024).toFixed(1)} KB`);
@@ -65,7 +68,7 @@ if (!process.argv.includes('--watch')) {
     async fetch(req) {
       const { pathname } = new URL(req.url);
       const rel = path.normalize(decodeURIComponent(pathname)).replace(/^([/\\]|\.\.)+/, '');
-      const file = Bun.file(path.join(OUT, rel || 'index.html'));
+      const file = Bun.file(path.join(OUT, rel, pathname.endsWith('/') ? 'index.html' : ''));
       return (await file.exists()) ? new Response(file) : new Response('Not found', { status: 404 });
     },
   });
