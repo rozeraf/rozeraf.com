@@ -30,6 +30,7 @@ async function build() {
     target: 'browser',
     format: 'esm',
     minify: true,
+    external: ['/fonts/*'],
   });
   if (!result.success) {
     for (const log of result.logs) console.error(log);
@@ -52,7 +53,7 @@ async function build() {
     if (!html.includes(js) || !html.includes(css)) throw new Error(`не удалось подставить ассеты в ${page}`);
     await Bun.write(`${OUT}/${page}`, minifyHtml(html));
   }
-  await cp(`${SRC}/img`, `${OUT}/img`, { recursive: true });
+  for (const dir of ['img', 'fonts']) await cp(`${SRC}/${dir}`, `${OUT}/${dir}`, { recursive: true });
   await Bun.write(`${OUT}/_headers`, Bun.file(`${SRC}/_headers`));
 
   for (const o of entries) console.log(`  ${path.relative('.', o.path).padEnd(32)} ${(o.size / 1024).toFixed(1)} KB`);

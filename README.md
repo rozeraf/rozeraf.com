@@ -8,11 +8,13 @@ src/
   index.html    разметка
   projects/     галерея проектов (/projects/)
   img/          превью для галереи
+  fonts/        Fira Sans (OFL), урезанная до латиницы и кириллицы
   style.css     стили
   _headers      заголовки Cloudflare Pages (кэш ассетов, CSP)
   js/
     i18n.js     тексты ru/en
     main.js     переключение языка
+    board.js    физика инструментов на доске (главная)
 build.mjs       сборка src → dist и dev-сервер (Bun.build, Bun.serve)
 ```
 

@@ -5,20 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>projects — rozeraf</title>
   <meta name="description" content="Websites, apps and patches by rozeraf, with links and sources.">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Cpath d='M8 10l6 6-6 6' stroke='%237ee2a8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 22h8' stroke='%23e6e6e6' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffc31f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc31f'/%3E%3Cpath d='M9 7l14 6-14 6 14 6' stroke='%231b3fa8' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 7l14 6-14 6 14 6' stroke='%23fff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/fira-compressed-heavy.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="wide">
+<body>
   <main class="gallery">
+    <div class="cover">
     <header class="top">
-      <a href="/">← rozeraf.com</a>
-      <button class="lang" id="lang" type="button" aria-label="Switch language">ru</button>
+      <a class="home" href="/">rozeraf</a>
+      <nav><a href="/projects/" aria-current="page" data-i18n="nav.projects"></a><a href="/#contacts" data-i18n="nav.contacts"></a></nav>
+      <button class="lang" id="lang" type="button">ru</button>
     </header>
     <h1 data-i18n="g.title"></h1>
-    <p class="lead" data-i18n="g.lead"></p>
+    <p class="lead"><span data-i18n="g.lead"></span></p>
+    </div>
 
-    <section>
+    <section class="sites">
       <h2 data-i18n="g.sites"></h2>
       <ul class="cards">
         <li class="card">
@@ -48,7 +53,7 @@
       </ul>
     </section>
 
-    <section>
+    <section class="apps">
       <h2 data-i18n="g.apps"></h2>
       <ul class="cards">
         <li class="card">
@@ -78,9 +83,9 @@
       </ul>
     </section>
 
-    <section>
+    <section class="forks">
       <h2 data-i18n="g.forks"></h2>
-      <ul class="forks">
+      <ul>
         <li>
           <h3>noctalia</h3>
           <p data-i18n="g.noctalia"></p>
